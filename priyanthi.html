@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fly History - Priyanthi Mali</title>
+<style>
+:root {
+  --blue-900: #1e3a8a;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-100: #dbeafe;
+  --sky-400: #38bdf8;
+  --sky-200: #bae6fd;
+  --dark: #0f172a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, sans-serif; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: linear-gradient(rgba(240, 247, 255, 0.90), rgba(240, 247, 255, 0.94)), url('bg-history.png') center/cover fixed no-repeat;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+header {
+  background: rgba(29, 78, 216, 0.96);
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+header h1 { font-size: 24px; }
+header h1 span { color: var(--sky-200); }
+nav { display: flex; flex-wrap: wrap; gap: 14px; }
+nav a { color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
+nav a:hover { color: var(--sky-200); }
+
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.88), rgba(37, 99, 235, 0.85)), url('bg-history.png') center/cover no-repeat;
+  color: #fff;
+}
+.role-badge {
+  background: var(--blue-100);
+  color: var(--blue-900);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.hero h2 { font-size: 32px; margin-bottom: 10px; }
+.hero p { font-size: 16px; margin-bottom: 20px; opacity: 0.96; }
+
+.btn {
+  background: var(--sky-400);
+  color: var(--dark);
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.btn:hover { background: var(--sky-200); transform: translateY(-1px); }
+.btn-blue { background: var(--blue-600); color: #fff; }
+.btn-blue:hover { background: var(--blue-700); }
+.btn-sm { padding: 8px 14px; font-size: 13px; }
+
+.section { padding: 34px 20px; max-width: 940px; margin: auto; }
+.section h2 { color: var(--blue-900); margin-bottom: 14px; font-size: 23px; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
+  border-top: 4px solid var(--blue-600);
+}
+.card h3 { margin-bottom: 8px; color: var(--blue-700); font-size: 18px; }
+.price { color: var(--blue-900); font-weight: 800; margin-top: 10px; font-size: 16px; }
+
+.teacher-box {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
+  border-left: 6px solid var(--blue-600);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.teacher-photos { display: flex; gap: 12px; }
+.teacher-photos img {
+  width: 135px;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--blue-100);
+  background: #e2e8f0;
+}
+.teacher-info { flex: 1; min-width: 240px; }
+.teacher-info h3 { color: var(--blue-700); font-size: 22px; margin-bottom: 6px; }
+
+.box {
+  background: rgba(255, 255, 255, 0.97);
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.09);
+  border: 1px solid #bfdbfe;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+}
+.tab-btn.active { background: var(--blue-600); color: #fff; }
+
+.lesson-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.lesson-item {
+  background: #f8fafc;
+  border-left: 4px solid var(--blue-600);
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #eff6ff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+.q-box { margin-bottom: 14px; }
+.q-title { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e293b;
+}
+.opt-btn:hover { border-color: var(--blue-600); background: #f0f9ff; }
+.opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+.owner-panel {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1.5px dashed #93c5fd;
+}
+.owner-panel h3 { color: var(--blue-900); font-size: 17px; margin-bottom: 8px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.recording-item {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+  border-left: 4px solid #0284c7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hidden { display: none; }
+.msg { margin-top: 10px; font-weight: 700; font-size: 14px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue-600); }
+
+.contact-info {
+  background: var(--blue-100);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+footer {
+  background: var(--dark);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+@media(max-width: 650px) {
+  .cards, .lesson-grid, .options, .grid-2 { grid-template-columns: 1fr; }
+  .hero h2 { font-size: 25px; }
+  .teacher-photos img { width: 115px; height: 140px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fly<span> History</span></h1>
+  <nav>
+    <a href="#classes">Classes</a>
+    <a href="#syllabus">10 & 11 පාඩම්</a>
+    <a href="#game">History Game</a>
+    <a href="#recordings">Recordings 🔒</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="role-badge">👩‍🏫 පාසල් ගුරුවරයකු විසින් මෙහෙයවන විශේෂ ඉතිහාස පන්තිය</div>
+  <h2>ඉතිහාසය ඉගෙන ගන්න ලේසිම, ආසම තැන</h2>
+  <p>History Classes Only | Grade 6 - 11 | O/L Revision & Paper Class | Online</p>
+  <a class="btn" href="#contact">දැන්ම Join වෙන්න (Rs. 1,500)</a>
+</div>
+
+<div class="section" id="teacher">
+  <h2>👩‍🏫 ඔබේ ගුරුවරයා</h2>
+  <div class="teacher-box">
+    <div class="teacher-photos">
+      <img src="pilot.png" alt="Priyanthi Mali - Photo 1" loading="lazy">
+      <img src="cricket.jpg" alt="Priyanthi Mali - Photo 2" loading="lazy">
+    </div>
+    <div class="teacher-info">
+      <h3>Priyanthi Mali</h3>
+      <p style="color:#2563eb; font-weight:700; margin-bottom:8px;">👩‍🏫 පාසල් ගුරුවරයකු විසින් මෙහෙයවනු ලබයි (Conducted by a School Teacher)</p>
+      <p>Grade 6 සිට O/L දක්වා ඉතිහාසය (History) විෂය පමණක් ඉතා පැහැදිලිව, පාසල් විෂය නිර්දේශයට අනුව Theory, සිතියම් ලකුණු කිරීම සහ Paper Classes ලෙස උගන්වනු ලබයි.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="classes">
+  <h2>📜 අපේ History පන්ති (සියලුම පන්ති Rs. 1,500 පමණයි)</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Grade 6 - 9 History</h3>
+      <p>මූලික ඉතිහාස සංකල්ප, කෙටි සටහන් සහ පහසු තේරුම් ගැනීම.</p>
+      <div class="price">Rs. 1,500 / මාසය</div>
+    </div>
+    <div class="card">
+      <h3>Grade 10 & 11 History Theory</h3>
+      <p>සම්පූර්ණ විෂය නිර්දේශය ආවරණය, පහසු මතක තබා ගැනීමේ ක්‍රම.</p>
+      <div class="price">Rs. 1,500 / මාසය</div>
+    </div>
+    <div class="card">
+      <h3>History සිතියම් ලකුණු කිරීම (Map Marking)</h3>
+      <p>ලංකා සහ ලෝක සිතියම් වල ස්ථාන නිවැරදිව ලකුණු කිරීමේ විශේෂ පුහුණුව.</p>
+      <div class="price">Rs. 1,500 / මාසය</div>
+    </div>
+    <div class="card">
+      <h3>O/L History Paper & Revision Class</h3>
+      <p>පසුගිය විභාග ප්‍රශ්න පත්‍ර, ආදර්ශ ප්‍රශ්න පත්‍ර සහ A සාමාර්ථ ඉලක්ක පුහුණුව.</p>
+      <div class="price">Rs. 1,500 / මාසය</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="syllabus">
+  <h2>📖 10 සහ 11 වසර ඉතිහාසය පාඩම්</h2>
+  <div class="box">
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-g10" onclick="switchGrade(10)">10 වසර පාඩම්</button>
+      <button class="tab-btn" id="tab-g11" onclick="switchGrade(11)">11 වසර පාඩම්</button>
+    </div>
+    <div id="lessons-container" class="lesson-grid"></div>
+    <p style="margin-top:12px; font-size:13px; color:#475569;">* පාසල් විෂය නිර්දේශයේ පාඩම් නාම වලට අනුව අවශ්‍ය පරිදි පහසුවෙන් edit කරගත හැක.</p>
+  </div>
+</div>
+
+<!-- Daily History Game Quiz -->
+<div class="section" id="game">
+  <h2>🎮 History Challenge Game</h2>
+  <div class="box">
+    <div class="game-hud">
+      <span>🎯 ලකුණු (Score): <span id="score">0</span></span>
+      <span>📝 ප්‍රශ්නය: <span id="q-index">1</span> / <span id="q-total">0</span></span>
+      <span>🔥 Streak: <span id="streak">0</span></span>
+    </div>
+
+    <div class="q-box">
+      <div class="q-title" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <div class="msg" id="q-feedback"></div>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-blue btn-sm" onclick="nextQuestion()">ඊළඟ ප්‍රශ්නය ➔</button>
+        <button class="tab-btn" onclick="resetGame()">Score Reset</button>
+      </div>
+      <button class="tab-btn" id="owner-toggle-btn" onclick="toggleOwnerLoginBox()">🔐 Owner Login (Add Questions)</button>
+    </div>
+
+    <!-- Owner Login Box (Hidden by default) -->
+    <div id="owner-login-box" class="owner-panel hidden">
+      <h3>🔐 Website අයිතිකරුගේ Login එක</h3>
+      <p style="font-size:13px; color:#475569;">අලුත් ප්‍රශ්න add කිරීමට අයිතිකරුගේ Phone Number සහ Password ඇතුළත් කරන්න.</p>
+      <div class="grid-2">
+        <input type="text" id="owner-phone" placeholder="Owner Phone Number">
+        <input type="password" id="owner-pass" placeholder="Owner Password">
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+        <button class="btn btn-blue btn-sm" onclick="ownerLogin()">Owner Login</button>
+      </div>
+      <div class="msg" id="owner-login-msg"></div>
+    </div>
+
+    <!-- Add Daily Questions Form (Visible ONLY after Owner Login) -->
+    <div id="owner-add-q-box" class="owner-panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>➕ අලුත් ප්‍රශ්නයක් Add කරන්න (Owner Only)</h3>
+        <button class="tab-btn" onclick="ownerLogout()">Owner Logout</button>
+      </div>
+      <p style="font-size:13px; color:#475569; margin-bottom:8px;">මෙතැනින් add කරන ප්‍රශ්න game එකට එකතු වේ.</p>
+      <input type="text" id="new-q" placeholder="ප්‍රශ්නය (උදා: පළමුවන රාජධානිය කුමක්ද?)">
+      <div class="grid-2">
+        <input type="text" id="opt-0" placeholder="පිළිතුර A">
+        <input type="text" id="opt-1" placeholder="පිළිතුර B">
+        <input type="text" id="opt-2" placeholder="පිළිතුර C">
+        <input type="text" id="opt-3" placeholder="පිළිතුර D">
+      </div>
+      <select id="correct-opt">
+        <option value="0">නිවැරදි පිළිතුර: A</option>
+        <option value="1">නිවැරදි පිළිතුර: B</option>
+        <option value="2">නිවැරදි පිළිතුර: C</option>
+        <option value="3">නිවැරදි පිළිතුර: D</option>
+      </select>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+        <button class="btn btn-sm" onclick="addQuestion()">+ ප්‍රශ්නය Game එකට Add කරන්න</button>
+        <button class="tab-btn" onclick="restoreDefaultQuestions()">Default ප්‍රශ්න පමණක් තබන්න</button>
+      </div>
+      <div class="msg" id="add-q-msg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recordings Login & Register Portal -->
+<div class="section" id="recordings">
+  <h2>🎥 Class Recordings (ලියාපදිංචි සිසුන් සඳහා පමණයි)</h2>
+  <div class="box">
+    <div id="auth-section">
+      <p style="margin-bottom:12px;">පන්තියේ Video Recordings නැරඹීමට ඔබේ <b>Phone Number</b> එක සහ <b>Password</b> එක ඇතුළත් කරන්න.</p>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="showTab('login')">Login වෙන්න</button>
+        <button class="tab-btn" id="tab-register" onclick="showTab('register')">අලුතින් Register වෙන්න</button>
+      </div>
+
+      <div id="login-form">
+        <input type="text" id="login-phone" placeholder="Phone Number (උදා: 0712345678)">
+        <input type="password" id="login-pass" placeholder="Password">
+        <button class="btn" onclick="loginUser()">Login වී Recordings බලන්න</button>
+      </div>
+
+      <div id="register-form" class="hidden">
+        <input type="text" id="reg-name" placeholder="ශිෂ්‍යයාගේ නම">
+        <input type="text" id="reg-phone" placeholder="Phone Number (උදා: 0712345678)">
+        <input type="password" id="reg-pass" placeholder="අලුත් Password එකක් දාන්න">
+        <button class="btn" onclick="registerUser()">Register වෙන්න</button>
+      </div>
+      <p id="auth-msg" class="msg"></p>
+    </div>
+
+    <div id="video-section" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3 style="color:#15803d;">✅ සාදරයෙන් පිළිගනිමු, <span id="user-display"></span>!</h3>
+        <button class="tab-btn" onclick="logoutUser()">Logout</button>
+      </div>
+      <p>පහත පන්ති Recordings ඔබට දැන් නැරඹිය හැක:</p>
+
+      <div class="recording-item">
+        <div>
+          <b>01. ලංකාවේ පැරණි රාජධානි - පළමු පාඩම (Grade 10)</b><br>
+          <small>දිනය: 2026 නොවැම්බර් | කාලය: පැය 1 විනාඩි 45</small>
+        </div>
+        <a class="btn btn-blue btn-sm" href="#" target="_blank">▶ Video බලන්න</a>
+      </div>
+
+      <div class="recording-item">
+        <div>
+          <b>02. ලංකා සිතියම් ලකුණු කිරීම විශේෂ පුහුණුව (O/L)</b><br>
+          <small>දිනය: 2026 නොවැම්බර් | කාලය: පැය 1 විනාඩි 30</small>
+        </div>
+        <a class="btn btn-blue btn-sm" href="#" target="_blank">▶ Video බලන්න</a>
+      </div>
+
+      <div class="recording-item">
+        <div>
+          <b>03. O/L Past Paper සාකච්ඡාව - I කොටස</b><br>
+          <small>දිනය: 2026 දෙසැම්බර් | කාලය: පැය 2</small>
+        </div>
+        <a class="btn btn-blue btn-sm" href="#" target="_blank">▶ Video බලන්න</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <h2>📞 අපට සම්බන්ධ වන්න</h2>
+  <div class="box">
+    <div class="contact-info">
+      📞 Call: 071 649 2200 <br>
+      💬 WhatsApp: 070 197 8929
+    </div>
+    <input type="text" id="c-name" placeholder="ඔයාගේ නම">
+    <input type="text" id="c-phone" placeholder="Phone Number">
+    <textarea id="c-msg" placeholder="කැමති Grade එක / Class එක මොකක්ද?"></textarea>
+    <a class="btn" href="https://wa.me/94701978929" target="_blank">WhatsApp හරහා Send කරන්න</a>
+  </div>
+</div>
+
+<footer>
+  © 2026 Fly History - Conducted by Priyanthi Mali. All Rights Reserved.
+</footer>
+
+<script>
+// Website Owner Credentials (Change if needed)
+const OWNER_PHONE = "0701978929";
+const OWNER_PASS = "flyhistory@2026";
+let isOwnerLoggedIn = false;
+
+// 10 & 11 Grade Lessons
+const lessonsData = {
+  10: [
+    "01. ඉතිහාසය හැදෑරීමේ මූලාශ්‍ර",
+    "02. පුරාණ ශ්‍රී ලංකාවේ ජනාවාස හා රාජ්‍ය සම්ප්‍රදාය",
+    "03. පුරාණ ශ්‍රී ලංකාවේ ආර්ථිකය හා සමාජය",
+    "04. පුරාණ ශ්‍රී ලංකාවේ ආගම හා කලාව",
+    "05. පුරාණ ලෝකයේ ශිෂ්ටාචාර",
+    "06. යුරෝපයේ පුනරුදය හා නව ලෝක සොයාගැනීම්",
+    "07. කාර්මික විප්ලවය",
+    "08. ශ්‍රී ලංකාවට යුරෝපීය බලපෑම්"
+  ],
+  11: [
+    "01. 1796 - 1848 අතර ශ්‍රී ලංකාවේ දේශපාලන හා ආර්ථික වෙනස්කම්",
+    "02. නිදහස් සටන් ව්‍යාපාරය හා ජාතික පුනර්ජීවනය",
+    "03. 1931 ඩොනමෝර් ආණ්ඩුක්‍රමය හා සර්වජන ඡන්ද බලය",
+    "04. 1948 නිදහස ලබා ගැනීම හා පශ්චාත් නිදහස් සමය",
+    "05. පළමුවන සහ දෙවන ලෝක යුද්ධ",
+    "06. ජාත්‍යන්තර සංවිධාන හා ලෝක සාමය",
+    "07. සමකාලීන ලෝකයේ ප්‍රධාන ප්‍රවණතා",
+    "08. සිතියම් පුහුණුව හා පසුගිය විභාග ප්‍රශ්න"
+  ]
+};
+
+function switchGrade(grade) {
+  document.getElementById('tab-g10').classList.toggle('active', grade === 10);
+  document.getElementById('tab-g11').classList.toggle('active', grade === 11);
+  const container = document.getElementById('lessons-container');
+  container.innerHTML = lessonsData[grade]
+    .map(title => `<div class="lesson-item">${title}</div>`)
+    .join('');
+}
+switchGrade(10);
+
+// History Game Quiz
+const defaultQuestions = [
+  {
+    q: "පණ්ඩුකාභය රජු අනුරාධපුරය අගනුවර කරගත්තේ කවදාද?",
+    options: ["ක්‍රි.පූ. 377", "ක්‍රි.පූ. 250", "ක්‍රි.ව. 477", "ක්‍රි.පූ. 161"],
+    ans: 0
+  },
+  {
+    q: "ශ්‍රී ලංකාවේ වැව් බැඳි රාජධානි යුගයේ විශිෂ්ට වාරි නිර්මාණයක් වන්නේ කුමක්ද?",
+    options: ["සීගිරිය", "කලා වැව", "රුවන්වැලි සෑය", "ලෝවාමහාපාය"],
+    ans: 1
+  },
+  {
+    q: "ශ්‍රී ලංකාවේ පළමු ව්‍යවස්ථාදායක සභාව පිහිටුවන ලද්දේ කුමන වසරේද?",
+    options: ["1833", "1931", "1947", "1815"],
+    ans: 0
+  }
+];
+
+function getQuestions() {
+  const saved = localStorage.getItem('fly_history_questions');
+  if (saved) {
+    try { return JSON.parse(saved); } catch (e) {}
+  }
+  localStorage.setItem('fly_history_questions', JSON.stringify(defaultQuestions));
+  return [...defaultQuestions];
+}
+
+let questions = getQuestions();
+let currentQ = 0;
+let score = 0;
+let streak = 0;
+let answered = false;
+
+function renderQuestion() {
+  answered = false;
+  document.getElementById('q-feedback').innerText = "";
+  document.getElementById('q-total').innerText = questions.length;
+  document.getElementById('q-index').innerText = currentQ + 1;
+  document.getElementById('score').innerText = score;
+  document.getElementById('streak').innerText = streak;
+
+  const item = questions[currentQ];
+  document.getElementById('q-text').innerText = item.q;
+
+  const optsEl = document.getElementById('q-options');
+  optsEl.innerHTML = "";
+  const labels = ["A", "B", "C", "D"];
+
+  item.options.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerText = `${labels[idx]}. ${optText}`;
+    btn.onclick = () => checkAnswer(idx, btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(selectedIdx, btnEl) {
+  if (answered) return;
+  answered = true;
+
+  const correctIdx = questions[currentQ].ans;
+  const allBtns = document.querySelectorAll('.opt-btn');
+  const feedback = document.getElementById('q-feedback');
+
+  if (selectedIdx === correctIdx) {
+    btnEl.classList.add('correct');
+    score += 10;
+    streak += 1;
+    feedback.style.color = "#15803d";
+    feedback.innerText = "🎉 නිවැරදියි! +10 ලකුණු";
+  } else {
+    btnEl.classList.add('wrong');
+    allBtns[correctIdx].classList.add('correct');
+    streak = 0;
+    feedback.style.color = "#dc2626";
+    feedback.innerText = "❌ වැරදියි! නිවැරදි පිළිතුර කොළ පාටින් පෙන්වා ඇත.";
+  }
+
+  document.getElementById('score').innerText = score;
+  document.getElementById('streak').innerText = streak;
+}
+
+function nextQuestion() {
+  if (questions.length === 0) return;
+  currentQ = (currentQ + 1) % questions.length;
+  renderQuestion();
+}
+
+function resetGame() {
+  score = 0;
+  streak = 0;
+  currentQ = 0;
+  renderQuestion();
+}
+
+// Owner Controls for Adding Questions
+function toggleOwnerLoginBox() {
+  if (isOwnerLoggedIn) return;
+  document.getElementById('owner-login-box').classList.toggle('hidden');
+  document.getElementById('owner-login-msg').innerText = "";
+}
+
+function ownerLogin() {
+  const phone = document.getElementById('owner-phone').value.trim();
+  const pass = document.getElementById('owner-pass').value.trim();
+  const msg = document.getElementById('owner-login-msg');
+
+  if (phone === OWNER_PHONE && pass === OWNER_PASS) {
+    isOwnerLoggedIn = true;
+    document.getElementById('owner-login-box').classList.add('hidden');
+    document.getElementById('owner-toggle-btn').classList.add('hidden');
+    document.getElementById('owner-add-q-box').classList.remove('hidden');
+    document.getElementById('owner-phone').value = "";
+    document.getElementById('owner-pass').value = "";
+    msg.innerText = "";
+  } else {
+    msg.style.color = "#dc2626";
+    msg.innerText = "❌ අයිතිකරුගේ Phone Number හෝ Password වැරදියි!";
+  }
+}
+
+function ownerLogout() {
+  isOwnerLoggedIn = false;
+  document.getElementById('owner-add-q-box').classList.add('hidden');
+  document.getElementById('owner-toggle-btn').classList.remove('hidden');
+  document.getElementById('add-q-msg').innerText = "";
+}
+
+function addQuestion() {
+  if (!isOwnerLoggedIn) {
+    alert("ප්‍රශ්න add කිරීමට Website අයිතිකරු ලෙස Login වන්න.");
+    return;
+  }
+
+  const q = document.getElementById('new-q').value.trim();
+  const o0 = document.getElementById('opt-0').value.trim();
+  const o1 = document.getElementById('opt-1').value.trim();
+  const o2 = document.getElementById('opt-2').value.trim();
+  const o3 = document.getElementById('opt-3').value.trim();
+  const ans = parseInt(document.getElementById('correct-opt').value, 10);
+  const msg = document.getElementById('add-q-msg');
+
+  if (!q || !o0 || !o1 || !o2 || !o3) {
+    msg.style.color = "#dc2626";
+    msg.innerText = "කරුණාකර ප්‍රශ්නය සහ පිළිතුරු 4ම සම්පූර්ණ කරන්න.";
+    return;
+  }
+
+  questions.push({ q, options: [o0, o1, o2, o3], ans });
+  localStorage.setItem('fly_history_questions', JSON.stringify(questions));
+
+  document.getElementById('new-q').value = "";
+  document.getElementById('opt-0').value = "";
+  document.getElementById('opt-1').value = "";
+  document.getElementById('opt-2').value = "";
+  document.getElementById('opt-3').value = "";
+
+  msg.style.color = "#15803d";
+  msg.innerText = "✅ අලුත් ප්‍රශ්නය සාර්ථකව add කළා!";
+  currentQ = questions.length - 1;
+  renderQuestion();
+}
+
+function restoreDefaultQuestions() {
+  if (!isOwnerLoggedIn) return;
+  questions = [...defaultQuestions];
+  localStorage.setItem('fly_history_questions', JSON.stringify(questions));
+  currentQ = 0;
+  score = 0;
+  streak = 0;
+  document.getElementById('add-q-msg').style.color = "#1d4ed8";
+  document.getElementById('add-q-msg').innerText = "Default ප්‍රශ්න නැවත සකසන ලදී.";
+  renderQuestion();
+}
+
+renderQuestion();
+
+// Recordings Login & Register
+function showTab(tab) {
+  document.getElementById('auth-msg').innerText = "";
+  const isLogin = tab === 'login';
+  document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+  document.getElementById('register-form').classList.toggle('hidden', isLogin);
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+}
+
+function registerUser() {
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const pass = document.getElementById('reg-pass').value.trim();
+  const msg = document.getElementById('auth-msg');
+
+  if (!name || !phone || !pass) {
+    msg.style.color = "#dc2626";
+    msg.innerText = "කරුණාකර නම, Phone Number සහ Password සියල්ල ඇතුළත් කරන්න.";
+    return;
+  }
+
+  localStorage.setItem('fly_user_' + phone, JSON.stringify({ name, pass }));
+  msg.style.color = "#15803d";
+  msg.innerText = "සාර්ථකව Register වුණා! දැන් Login වෙන්න.";
+  setTimeout(() => showTab('login'), 1000);
+}
+
+function loginUser() {
+  const phone = document.getElementById('login-phone').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  const msg = document.getElementById('auth-msg');
+
+  const savedData = localStorage.getItem('fly_user_' + phone);
+  if (!savedData) {
+    msg.style.color = "#dc2626";
+    msg.innerText = "මෙම Phone Number එක Register වී නැත. කරුණාකර පළමුව Register වෙන්න.";
+    return;
+  }
+
+  const user = JSON.parse(savedData);
+  if (user.pass === pass) {
+    document.getElementById('auth-section').classList.add('hidden');
+    document.getElementById('video-section').classList.remove('hidden');
+    document.getElementById('user-display').innerText = user.name;
+  } else {
+    msg.style.color = "#dc2626";
+    msg.innerText = "Password එක වැරදියි! නැවත උත්සාහ කරන්න.";
+  }
+}
+
+function logoutUser() {
+  document.getElementById('auth-section').classList.remove('hidden');
+  document.getElementById('video-section').classList.add('hidden');
+  document.getElementById('login-phone').value = "";
+  document.getElementById('login-pass').value = "";
+  document.getElementById('auth-msg').innerText = "";
+}
+</script>
+
+</body>
+</html>
